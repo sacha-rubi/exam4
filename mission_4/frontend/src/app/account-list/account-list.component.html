@@ -1,0 +1,34 @@
+<h1>Bank Accounts</h1>
+
+<h2>Créer un compte</h2>
+<form (ngSubmit)="createAccount()">
+  <label>
+    Numéro de compte :
+    <input [(ngModel)]="newAccount.accountNumber" name="accountNumber">
+  </label>
+  <br>
+
+  <label>
+    Propriétaire :
+    <input [(ngModel)]="newAccount.owner" name="owner">
+  </label>
+  <br>
+
+  <label>
+    Balance :
+    <input type="number" [(ngModel)]="newAccount.balance" name="balance">
+  </label>
+  <br>
+
+  <button type="submit">Créer</button>
+</form>
+
+<hr>
+
+<h2>Liste des comptes</h2>
+<div *ngFor="let acc of accounts">
+  <p><strong>Numéro :</strong> {{ acc.accountNumber }}</p>
+  <p><strong>Owner :</strong> {{ acc.owner }}</p>
+  <p><strong>Balance :</strong> {{ acc.balance }}</p>
+  <hr>
+</div>
